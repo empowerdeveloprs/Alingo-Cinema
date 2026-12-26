@@ -1,0 +1,42 @@
+name: Alingo Cinema CI
+
+on:
+  push:
+    branches: ["feat/alingo-cinema-v1", "main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Compile Python sources
+        run: python -m compileall -q story_engine render_engine renderer run_reel.py
+
+      - name: Run story window & human director checks
+        run: |
+          python -m story_engine.window_builder
+          python -m render_engine.human_director
+          python - << 'EOF'
+          import json
+          from pathlib import Path
+
+          windows = json.loads(Path("output/story_windows.json").read_text(encoding="utf-8"))
+          jobs = json.loads(Path("output/human_render_jobs.json").read_text(encoding="utf-8"))
+
+          assert len(windows) >= 2, "Expected at least 2 sliding windows"
+          assert windows[0]["paragraph_range"] == [1, 2]
+          assert len(jobs) == len(windows)
+          assert all(j["actors"][0]["identity_mode"] == "synthetic_non_real" for j in jobs)
+          EOF
+
+      - name: Build multi-scene reel preview
+        run: |
+          python -m renderer.multi_preview
+          test -f output/cinema_reel.html
