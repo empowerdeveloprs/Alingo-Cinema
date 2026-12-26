@@ -14,7 +14,7 @@ Standalone, offline, cloud-free drama and reaction engine for Termux and local P
 - `audio_sync/` — Offline WAV timeline builder (`timeline.wav`, `timeline.json`, FFmpeg/wave fallbacks).
 - `renderer/` — PNG storyboard generator (`storyboard.png`, segment frames) and HTML preview (`preview.html`).
 - `schemas/` & `samples/` — JSON scene schema (`scene_schema.json`) and sample scene (`demo_scene.json`).
-- `assets/` — Brand logo (`alingo_logo.svg`) and separated UI button assets (`ui_buttons/movie_maker_btn.jpg`).
+- `assets/` — Brand logo (`Cinema.logo.jpg`) and separated UI button assets (`ui_buttons/movie_maker_btn.jpg`).
 - `tests/` — Unit tests (`test_resolver.py`).
 
 ## Quick Start (Termux) / فوری آغاز
