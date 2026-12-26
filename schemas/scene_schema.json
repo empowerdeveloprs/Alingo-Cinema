@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AlingoScene",
+  "type": "object",
+  "required": ["scene_id", "speaker", "listener", "line", "bitter_score", "reaction_branches"],
+  "properties": {
+    "scene_id": { "type": "string" },
+    "speaker": { "type": "string" },
+    "listener": { "type": "string" },
+    "line": { "type": "string" },
+    "subtext": { "type": "string" },
+    "bitter_score": { "type": "number", "minimum": 0, "maximum": 1 },
+    "tail_pause_ms": { "type": "integer", "minimum": 300, "maximum": 2000 },
+    "reaction_branches": {
+      "type": "object",
+      "required": ["branch_bitter", "branch_grace"],
+      "properties": {
+        "branch_bitter": {
+          "type": "object",
+          "required": ["micro_pause_ms", "jaw_tension", "camera_move", "response_line"]
+        },
+        "branch_grace": {
+          "type": "object",
+          "required": ["micro_pause_ms", "shoulder_drop", "camera_move", "response_line"]
+        }
+      }
+    }
+  }
+}

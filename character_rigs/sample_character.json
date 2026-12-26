@@ -1,0 +1,10 @@
+{
+  "character_id": "char_zain",
+  "style": "stylized_2d_rig",
+  "state": {
+    "pride": 0.45,
+    "trust": 0.65,
+    "empathy": 0.75,
+    "fatigue": 0.30
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "scene_id": "sc_001",
+  "speaker": "char_ali",
+  "listener": "char_zain",
+  "line": "تم نے ہمیشہ صرف اپنی ہی سوچی ہے۔",
+  "subtext": "پرانا گلہ اور توقعات کا ٹوٹنا",
+  "bitter_score": 0.8,
+  "tail_pause_ms": 800,
+  "reaction_branches": {
+    "branch_bitter": {
+      "micro_pause_ms": 200,
+      "jaw_tension": 0.85,
+      "camera_move": "fast_push_in",
+      "response_line": "تو ٹھیک ہے، اب تم خود ہی فیصلہ کر لو۔"
+    },
+    "branch_grace": {
+      "micro_pause_ms": 950,
+      "shoulder_drop": -0.35,
+      "camera_move": "slow_pull_back",
+      "response_line": "شاید تم ٹھیک کہہ رہے ہو… میں بس تمہیں کھونا نہیں چاہتا تھا۔"
+    }
+  }
+}
