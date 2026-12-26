@@ -37,6 +37,7 @@ def build_html_preview(
     scene_path: Path,
     out_html: Path,
     logo_path: Path | None = None,
+    video_url: str | None = None,
 ) -> Path:
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     scene = json.loads(scene_path.read_text(encoding="utf-8"))
@@ -45,6 +46,8 @@ def build_html_preview(
     total_ms = max(1, int(manifest.get("total_duration_ms", 1)))
     segments = manifest.get("segments", [])
     colors = MOOD_COLORS.get(branch, MOOD_COLORS["branch_grace"])
+
+    resolved_video_url = (video_url or manifest.get("video_url") or "").strip()
 
     branch_data = scene.get("reaction_branches", {}).get(branch, {})
     dialogue_map = {
@@ -62,7 +65,20 @@ def build_html_preview(
         out_assets.mkdir(parents=True, exist_ok=True)
         copied_logo = out_assets / chosen_logo.name
         shutil.copyfile(chosen_logo, copied_logo)
-        logo_html = f'<img src="assets/{html.escape(copied_logo.name)}" alt="Alingo Cinema Logo" class="brand-logo" />'
+        logo_html = (
+            f'<img src="assets/{html.escape(copied_logo.name)}" '
+            f'alt="Alingo Cinema Logo" class="brand-logo" />'
+        )
+
+    video_html = ""
+    if resolved_video_url:
+        escaped_video = html.escape(resolved_video_url, quote=True)
+        video_html = (
+            f'<div class="video-wrap">'
+            f'<video id="video" controls playsinline preload="metadata" src="{escaped_video}"></video>'
+            f'<div class="video-note">ریموٹ ویڈیو فعال: <code>{html.escape(resolved_video_url)}</code></div>'
+            f'</div>'
+        )
 
     cards_html = []
     bar_html = []
@@ -102,7 +118,8 @@ def build_html_preview(
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Alingo Preview — {html.escape(scene.get("scene_id", "scene"))}</title>
+  <title>Alingo Cinema Preview — {html.escape(scene.get("scene_id", "scene"))}</title>
+  <link rel="icon" type="image/jpeg" href="assets/Cinema.logo.jpg" />
   <style>
     :root {{
       --bg: #0f131a;
@@ -144,6 +161,22 @@ def build_html_preview(
       padding: 14px;
       margin-bottom: 16px;
     }}
+    .video-wrap {{ margin-bottom: 12px; }}
+    video {{
+      width: 100%;
+      max-height: 420px;
+      border-radius: 10px;
+      background: #090c11;
+      display: block;
+    }}
+    .video-note {{
+      margin-top: 6px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      direction: ltr;
+      text-align: left;
+      overflow-wrap: anywhere;
+    }}
     audio {{ width: 100%; margin-bottom: 10px; }}
     .mood-bar {{
       display: flex;
@@ -183,7 +216,6 @@ def build_html_preview(
     .time {{ font-family: monospace; font-size: 0.8rem; color: var(--muted); direction: ltr; }}
     .dialogue {{ margin: 0; font-size: 0.95rem; line-height: 1.5; }}
   </style>
-  <link rel="icon" type="image/jpeg" href="assets/Cinema.logo.jpg" />
 </head>
 <body>
   <div class="wrap">
@@ -200,6 +232,7 @@ def build_html_preview(
     </header>
 
     <div class="player">
+      {video_html}
       <audio id="audio" controls src="timeline.wav"></audio>
       <div class="mood-bar" id="moodBar">
         {"".join(bar_html)}
@@ -213,10 +246,11 @@ def build_html_preview(
 
   <script>
     const audio = document.getElementById("audio");
+    const video = document.getElementById("video");
     const items = Array.from(document.querySelectorAll("[data-start][data-end]"));
 
-    function highlight() {{
-      const ms = audio.currentTime * 1000;
+    function highlightFromSeconds(sec) {{
+      const ms = sec * 1000;
       for (const el of items) {{
         const s = Number(el.dataset.start);
         const e = Number(el.dataset.end);
@@ -224,8 +258,48 @@ def build_html_preview(
       }}
     }}
 
-    audio.addEventListener("timeupdate", highlight);
-    audio.addEventListener("seeked", highlight);
+    function syncAudioToVideo() {{
+      if (!video || !audio) return;
+      if (Math.abs(audio.currentTime - video.currentTime) > 0.25) {{
+        audio.currentTime = video.currentTime;
+      }}
+    }}
+
+    if (video) {{
+      video.addEventListener("play", () => {{
+        syncAudioToVideo();
+        audio.muted = true;
+        audio.play().catch(() => {{}});
+      }});
+      video.addEventListener("pause", () => audio.pause());
+      video.addEventListener("seeking", syncAudioToVideo);
+      video.addEventListener("timeupdate", () => {{
+        syncAudioToVideo();
+        highlightFromSeconds(video.currentTime);
+      }});
+    }}
+
+    audio.addEventListener("play", () => {{
+      if (video && video.paused) {{
+        audio.muted = false;
+        video.currentTime = audio.currentTime;
+        video.play().catch(() => {{}});
+      }}
+    }});
+    audio.addEventListener("pause", () => {{
+      if (video && !video.paused) video.pause();
+    }});
+    audio.addEventListener("timeupdate", () => {{
+      if (!video || video.paused) {{
+        audio.muted = false;
+        highlightFromSeconds(audio.currentTime);
+      }}
+    }});
+    audio.addEventListener("seeked", () => {{
+      if (!video || video.paused) {{
+        highlightFromSeconds(audio.currentTime);
+      }}
+    }});
   </script>
 </body>
 </html>
