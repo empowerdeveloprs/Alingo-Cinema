@@ -54,7 +54,7 @@ def build_html_preview(
         "tail_pause": "— سین کا اختتامی وقفہ —",
     }
 
-    default_logo = Path(__file__).resolve().parent.parent / "assets" / "alingo_logo.svg"
+    default_logo = Path(__file__).resolve().parent.parent / "assets" / "Cinema.logo.jpg"
     chosen_logo = logo_path if logo_path is not None else default_logo
     logo_html = ""
     if chosen_logo.exists():
@@ -62,7 +62,7 @@ def build_html_preview(
         out_assets.mkdir(parents=True, exist_ok=True)
         copied_logo = out_assets / chosen_logo.name
         shutil.copyfile(chosen_logo, copied_logo)
-        logo_html = f'<img src="assets/{html.escape(copied_logo.name)}" alt="AlinGo Film Maker Logo" class="brand-logo" />'
+        logo_html = f'<img src="assets/{html.escape(copied_logo.name)}" alt="Alingo Cinema Logo" class="brand-logo" />'
 
     cards_html = []
     bar_html = []
