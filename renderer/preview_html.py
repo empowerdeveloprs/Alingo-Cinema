@@ -183,13 +183,14 @@ def build_html_preview(
     .time {{ font-family: monospace; font-size: 0.8rem; color: var(--muted); direction: ltr; }}
     .dialogue {{ margin: 0; font-size: 0.95rem; line-height: 1.5; }}
   </style>
+  <link rel="icon" type="image/jpeg" href="assets/Cinema.logo.jpg" />
 </head>
 <body>
   <div class="wrap">
     <header class="brand-header">
       {logo_html}
       <div>
-        <h1>النگو ویڈیو میکر — پری ویو ({html.escape(scene.get("scene_id", ""))})</h1>
+        <h1>النگو سینیما — پری ویو ({html.escape(scene.get("scene_id", ""))})</h1>
         <div class="sub" style="margin-bottom:0;">
           برانچ: <strong>{html.escape(branch)}</strong> |
           کل دورانیہ: <strong>{fmt_ms(total_ms)}</strong> |

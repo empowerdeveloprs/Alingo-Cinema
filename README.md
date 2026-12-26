@@ -1,5 +1,7 @@
 # Alingo Cinema (النگو سینیما)
 
+<p align="center"><img src="assets/Cinema.logo.jpg" alt="Alingo Cinema Logo" width="160" /></p>
+
 Standalone, offline, cloud-free drama and reaction engine for Termux and local Python workflows. It turns structured scenes into deterministic branching dialogue reactions (`branch_grace` vs. `branch_bitter`), synchronized WAV timelines, PNG storyboards, and interactive HTML previews — without real human faces or third-party APIs.
 
 **النگو سینیما** ایک مکمل آف لائن، کلاؤڈ فری ڈرامہ اور ری ایکشن انجن ہے جو کہانی کے مناظر کو برانچنگ مکالموں (`branch_grace` بمقابلہ `branch_bitter`)، آڈیو ٹائم لائن، اسٹوری بورڈ تصاویر اور انٹرایکٹو HTML پری ویو میں بدلتا ہے — بغیر حقیقی چہروں یا بیرونی APIs کے۔
