@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Alingo Preview — sc_001</title>
+  <style>
+    :root {
+      --bg: #0f131a;
+      --panel: #171d27;
+      --text: #eef2f7;
+      --muted: #98a6ba;
+      --accent: #68b5a0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .wrap { max-width: 780px; margin: 0 auto; }
+    h1 { font-size: 1.2rem; margin: 0 0 6px; }
+    .sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 14px; }
+    .player {
+      background: var(--panel);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    audio { width: 100%; margin-bottom: 10px; }
+    .mood-bar {
+      display: flex;
+      height: 18px;
+      border-radius: 9px;
+      overflow: hidden;
+      background: #0b0e14;
+    }
+    .bar-seg { height: 100%; transition: opacity 0.15s; opacity: 0.72; }
+    .bar-seg.active { opacity: 1; outline: 2px solid #fff; outline-offset: -2px; }
+    .card {
+      display: flex;
+      gap: 12px;
+      background: var(--panel);
+      border: 1px solid #242e3d;
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 10px;
+      align-items: center;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .card.active {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .thumb {
+      width: 112px;
+      height: 64px;
+      object-fit: cover;
+      border-radius: 8px;
+      flex-shrink: 0;
+      background: #0b0e14;
+    }
+    .meta { flex: 1; min-width: 0; }
+    .top { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+    .badge { padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; color: #fff; }
+    .time { font-family: monospace; font-size: 0.8rem; color: var(--muted); direction: ltr; }
+    .dialogue { margin: 0; font-size: 0.95rem; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>النگو ویڈیو میکر — پری ویو (sc_001)</h1>
+    <div class="sub">
+      برانچ: <strong>branch_bitter</strong> |
+      کل دورانیہ: <strong>00:06.000</strong> |
+      کیمرہ موو: <strong>fast_push_in</strong>
+    </div>
+
+    <div class="player">
+      <audio id="audio" controls src="timeline.wav"></audio>
+      <div class="mood-bar" id="moodBar">
+        <div class="bar-seg" style="width:40.00%;background:#7a3434;" data-start="0" data-end="2400" title="مکالمہ (Line)"></div><div class="bar-seg" style="width:3.33%;background:#30161a;" data-start="2400" data-end="2600" title="خاموش وقفہ (Micro-Pause)"></div><div class="bar-seg" style="width:43.33%;background:#9e422e;" data-start="2600" data-end="5200" title="ردِعمل (Response)"></div><div class="bar-seg" style="width:13.33%;background:#1c1014;" data-start="5200" data-end="6000" title="اختتامی ٹیل (Tail Pause)"></div>
+      </div>
+    </div>
+
+    <section id="cards">
+      
+            <article class="card" data-start="0" data-end="2400">
+              <img src="frames/frame_00_line_audio.png" alt="مکالمہ (Line)" class="thumb" />
+              <div class="meta">
+                <div class="top">
+                  <span class="badge" style="background:#7a3434;">مکالمہ (Line)</span>
+                  <span class="time">00:00.000 → 00:02.400 (2400ms)</span>
+                </div>
+                <p class="dialogue">تم نے ہمیشہ صرف اپنی ہی سوچی ہے۔</p>
+              </div>
+            </article>
+            
+            <article class="card" data-start="2400" data-end="2600">
+              <img src="frames/frame_01_micro_pause.png" alt="خاموش وقفہ (Micro-Pause)" class="thumb" />
+              <div class="meta">
+                <div class="top">
+                  <span class="badge" style="background:#30161a;">خاموش وقفہ (Micro-Pause)</span>
+                  <span class="time">00:02.400 → 00:02.600 (200ms)</span>
+                </div>
+                <p class="dialogue">— خاموشی / احساسات کا ہضم ہونا —</p>
+              </div>
+            </article>
+            
+            <article class="card" data-start="2600" data-end="5200">
+              <img src="frames/frame_02_response_audio.png" alt="ردِعمل (Response)" class="thumb" />
+              <div class="meta">
+                <div class="top">
+                  <span class="badge" style="background:#9e422e;">ردِعمل (Response)</span>
+                  <span class="time">00:02.600 → 00:05.200 (2600ms)</span>
+                </div>
+                <p class="dialogue">تو ٹھیک ہے، اب تم خود ہی فیصلہ کر لو۔</p>
+              </div>
+            </article>
+            
+            <article class="card" data-start="5200" data-end="6000">
+              <img src="frames/frame_03_tail_pause.png" alt="اختتامی ٹیل (Tail Pause)" class="thumb" />
+              <div class="meta">
+                <div class="top">
+                  <span class="badge" style="background:#1c1014;">اختتامی ٹیل (Tail Pause)</span>
+                  <span class="time">00:05.200 → 00:06.000 (800ms)</span>
+                </div>
+                <p class="dialogue">— سین کا اختتامی وقفہ —</p>
+              </div>
+            </article>
+            
+    </section>
+  </div>
+
+  <script>
+    const audio = document.getElementById("audio");
+    const items = Array.from(document.querySelectorAll("[data-start][data-end]"));
+
+    function highlight() {
+      const ms = audio.currentTime * 1000;
+      for (const el of items) {
+        const s = Number(el.dataset.start);
+        const e = Number(el.dataset.end);
+        el.classList.toggle("active", ms >= s && ms < e);
+      }
+    }
+
+    audio.addEventListener("timeupdate", highlight);
+    audio.addEventListener("seeked", highlight);
+  </script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+{
+  "selected_branch": "branch_bitter",
+  "total_duration_ms": 6000,
+  "segments": [
+    {
+      "kind": "line_audio",
+      "duration_ms": 2400,
+      "start_ms": 0,
+      "end_ms": 2400,
+      "source_wav": null
+    },
+    {
+      "kind": "micro_pause",
+      "duration_ms": 200,
+      "start_ms": 2400,
+      "end_ms": 2600,
+      "source_wav": null
+    },
+    {
+      "kind": "response_audio",
+      "duration_ms": 2600,
+      "start_ms": 2600,
+      "end_ms": 5200,
+      "source_wav": null
+    },
+    {
+      "kind": "tail_pause",
+      "duration_ms": 800,
+      "start_ms": 5200,
+      "end_ms": 6000,
+      "source_wav": null
+    }
+  ]
+}
