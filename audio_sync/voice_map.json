@@ -7,13 +7,23 @@
       "provider": "remote_or_fallback",
       "voice_id": "ur_male_calm_01",
       "speed": 0.96,
-      "fallback_tone_hz": 170
+      "fallback_tone_hz": 170,
+      "edge_voice": "ur-PK-AsadNeural"
     },
     "art_sara": {
       "provider": "remote_or_fallback",
       "voice_id": "ur_female_warm_01",
       "speed": 1.0,
-      "fallback_tone_hz": 240
+      "fallback_tone_hz": 240,
+      "edge_voice": "ur-PK-UzmaNeural"
+    },
+    "علی": {
+      "speed": 1.0,
+      "edge_voice": "ur-PK-AsadNeural"
+    },
+    "سارا": {
+      "speed": 1.0,
+      "edge_voice": "ur-PK-UzmaNeural"
     }
   }
 }

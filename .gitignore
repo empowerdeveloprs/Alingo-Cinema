@@ -4,3 +4,5 @@ output/
 output_bitter/
 worker_stdlib.py
 worker_output/
+remote-gpu-worker/
+worker_api.py

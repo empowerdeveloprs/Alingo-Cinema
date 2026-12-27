@@ -4,6 +4,8 @@ import json
 import math
 import os
 import struct
+import subprocess
+import sys
 import urllib.error
 import urllib.request
 import wave
@@ -101,6 +103,22 @@ def synthesize_line(
                 return dur_ms, "remote_tts"
         except (urllib.error.URLError, TimeoutError, wave.Error, OSError):
             pass
+
+    voice = voice_cfg.get("edge_voice", "ur-PK-AsadNeural")
+    rate = f"{round((speed - 1) * 100):+d}%"
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    mp3 = out_path.with_suffix(".mp3")
+    try:
+        subprocess.run([sys.executable, "-m", "edge_tts", "--voice", voice, f"--rate={rate}",
+                        "--text", text, "--write-media", str(mp3)],
+                       check=True, capture_output=True, timeout=60)
+        subprocess.run(["ffmpeg", "-y", "-i", str(mp3), "-ar", str(sample_rate), "-ac", "1",
+                        "-c:a", "pcm_s16le", str(out_path)],
+                       check=True, capture_output=True, timeout=60)
+        with wave.open(str(out_path), "rb") as wf:
+            return int(wf.getnframes() / wf.getframerate() * 1000), "edge_tts"
+    except (subprocess.SubprocessError, OSError, wave.Error) as exc:
+        print(f"آواز نہیں بنی، ٹون استعمال ہو رہی ہے: {exc}")
 
     est_ms = estimate_duration_ms(text, speed=speed)
     actual_ms = write_fallback_voice_wav(
