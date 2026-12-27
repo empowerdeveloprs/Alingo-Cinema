@@ -10,6 +10,7 @@ from render_engine.sync_preview import sync_previews_from_jobs
 from renderer.multi_preview import build_multi_scene_reel
 from story_engine.window_builder import build_sliding_windows
 from story_engine.llm_writer import write_scenes
+from story_engine.script_reader import read_script
 
 
 def main() -> None:
@@ -20,7 +21,10 @@ def main() -> None:
     parser.add_argument("--skip-audio", action="store_true", help="Skip WAV/timeline synthesis")
     parser.add_argument("--skip-sync", action="store_true", help="Skip syncing per-scene preview.html files")
     parser.add_argument("--prompt", help="One-line idea; an LLM writes the script")
+    parser.add_argument("--script", type=Path, help="Your own script file")
     args = parser.parse_args()
+    if args.script:
+        args.skip_sync = True
     if args.prompt:
         args.skip_sync = True
 
@@ -37,7 +41,7 @@ def main() -> None:
     output_root.mkdir(parents=True, exist_ok=True)
 
     # 1. 2-paragraph sliding windows
-    windows = write_scenes(args.prompt) if args.prompt else build_sliding_windows(story_text)
+    windows = read_script(args.script.read_text(encoding="utf-8-sig")) if args.script else write_scenes(args.prompt) if args.prompt else build_sliding_windows(story_text)
     win_path = output_root / "story_windows.json"
     win_path.write_text(json.dumps(windows, ensure_ascii=False, indent=2), encoding="utf-8")
 
