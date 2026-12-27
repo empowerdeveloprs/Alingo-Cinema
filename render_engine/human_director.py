@@ -69,8 +69,22 @@ def dispatch_remote_jobs(
         with urllib.request.urlopen(req, timeout=timeout_s) as resp:
             body = json.loads(resp.read().decode("utf-8"))
             results = body.get("results")
-            if isinstance(results, list) and len(results) == len(jobs):
-                return results
+            if isinstance(results, list):
+                by_scene = {
+                    str(r["scene_id"]): r
+                    for r in results
+                    if isinstance(r, dict) and r.get("scene_id")
+                }
+                for j in jobs:
+                    remote = by_scene.get(str(j.get("scene_id", "")))
+                    if remote:
+                        for key in ("status", "video_url", "audio_mode", "error"):
+                            if remote.get(key) is not None:
+                                j[key] = remote[key]
+                    else:
+                        j["status"] = "remote_accepted"
+                        j["remote_response"] = body
+                return jobs
             for j in jobs:
                 j["status"] = "remote_accepted"
                 j["remote_response"] = body
