@@ -1,0 +1,19 @@
+{
+  "sample_rate": 22050,
+  "micro_pause_ms": 450,
+  "tail_pause_ms": 800,
+  "voices": {
+    "art_zain": {
+      "provider": "remote_or_fallback",
+      "voice_id": "ur_male_calm_01",
+      "speed": 0.96,
+      "fallback_tone_hz": 170
+    },
+    "art_sara": {
+      "provider": "remote_or_fallback",
+      "voice_id": "ur_female_warm_01",
+      "speed": 1.0,
+      "fallback_tone_hz": 240
+    }
+  }
+}
