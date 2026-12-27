@@ -1,0 +1,41 @@
+{
+  "active_mode": "dialogue_speakers",
+  "default_quality_profile": "medium",
+  "profiles": {
+    "low":    { "width": 854,  "height": 480,  "fps": 24, "crf": 26, "preset": "ultrafast" },
+    "medium": { "width": 1280, "height": 720,  "fps": 25, "crf": 22, "preset": "veryfast" },
+    "high":   { "width": 1920, "height": 1080, "fps": 30, "crf": 19, "preset": "fast" },
+    "ultra":  { "width": 1920, "height": 1080, "fps": 60, "crf": 17, "preset": "medium" }
+  },
+  "speakers": {
+    "girl": {
+      "asset": "assets/girl.png",
+      "fallback_bg": "#2b1426",
+      "accent": "#f9a8d4",
+      "keywords": ["girl", "female", "woman", "her", "she", "line_audio"]
+    },
+    "boy": {
+      "asset": "assets/boy.png",
+      "fallback_bg": "#0f2238",
+      "accent": "#7dd3fc",
+      "keywords": ["boy", "male", "man", "him", "he", "response_audio"]
+    }
+  },
+  "display": {
+    "background_color": "#0b0f17",
+    "fit_mode": "contain_pad",
+    "motion": "subtle_zoom",
+    "zoom_max": 1.08,
+    "show_captions": false,
+    "audio_bitrate": "128k",
+    "preferred_outputs": [
+      "sc_001_dialogue_reel.mp4",
+      "sc_001_visual_reel.mp4",
+      "sc_001_logo_preview.mp4"
+    ]
+  },
+  "gpu_backend": {
+    "prefer_remote_diffusion": true,
+    "frames_dir": "frames_hd"
+  }
+}
