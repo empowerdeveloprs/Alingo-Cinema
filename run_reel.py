@@ -9,16 +9,20 @@ from render_engine.human_director import dispatch_remote_jobs
 from render_engine.sync_preview import sync_previews_from_jobs
 from renderer.multi_preview import build_multi_scene_reel
 from story_engine.window_builder import build_sliding_windows
+from story_engine.llm_writer import write_scenes
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Alingo Cinema end-to-end reel runner")
     parser.add_argument("--story-file", type=Path, help="Optional path to a UTF-8 story text file")
-    parser.add_argument("--branch", default="branch_grace", help="Drama branch (branch_grace or branch_bitter)")
+    parser.add_argument("--branch", default="branch_grace", choices=["branch_grace", "branch_bitter"], help="Drama branch (branch_grace or branch_bitter)")
     parser.add_argument("--voice-map", type=Path, default=Path("audio_sync/voice_map.json"))
     parser.add_argument("--skip-audio", action="store_true", help="Skip WAV/timeline synthesis")
     parser.add_argument("--skip-sync", action="store_true", help="Skip syncing per-scene preview.html files")
+    parser.add_argument("--prompt", help="One-line idea; an LLM writes the script")
     args = parser.parse_args()
+    if args.prompt:
+        args.skip_sync = True
 
     if args.story_file:
         story_text = args.story_file.read_text(encoding="utf-8")
@@ -33,7 +37,7 @@ def main() -> None:
     output_root.mkdir(parents=True, exist_ok=True)
 
     # 1. 2-paragraph sliding windows
-    windows = build_sliding_windows(story_text)
+    windows = write_scenes(args.prompt) if args.prompt else build_sliding_windows(story_text)
     win_path = output_root / "story_windows.json"
     win_path.write_text(json.dumps(windows, ensure_ascii=False, indent=2), encoding="utf-8")
 

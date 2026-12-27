@@ -50,6 +50,16 @@ def build_multi_scene_reel(
             }
         )
 
+    def safe(v):
+        if isinstance(v, str):
+            return html.escape(v, quote=False)
+        if isinstance(v, list):
+            return [safe(x) for x in v]
+        if isinstance(v, dict):
+            return {k: safe(x) for k, x in v.items()}
+        return v
+
+    clips = [{k: (v if k in ("video_url", "audio_src") else safe(v)) for k, v in c.items()} for c in clips]
     clips_json = json.dumps(clips, ensure_ascii=False).replace("</", "<\\/")
 
     doc = f"""<!doctype html>
