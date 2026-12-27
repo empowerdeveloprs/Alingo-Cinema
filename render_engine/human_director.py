@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import urllib.error
@@ -203,17 +204,39 @@ def dispatch_remote_jobs(
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Dispatch Alingo Cinema human render jobs")
+    parser.add_argument("--branch", default=os.environ.get("ALINGO_BRANCH", "branch_grace"))
+    parser.add_argument("--quality-profile", default=os.environ.get("ALINGO_QUALITY_PROFILE", "medium"))
+    parser.add_argument("--width", type=int, default=None)
+    parser.add_argument("--height", type=int, default=None)
+    parser.add_argument("--fps", type=int, default=None)
+    parser.add_argument("--crf", type=int, default=None)
+    args = parser.parse_args()
+
     windows_path = Path("output/story_windows.json")
     if not windows_path.exists():
         raise SystemExit("پہلے python -m story_engine.window_builder چلائیں تاکہ output/story_windows.json بن جائے۔")
 
     windows = json.loads(windows_path.read_text(encoding="utf-8"))
-    results = dispatch_remote_jobs(windows)
+    results = dispatch_remote_jobs(windows, branch=args.branch, quality_profile=args.quality_profile)
+
+    overrides = {
+        k: v for k, v in {
+            "width": args.width,
+            "height": args.height,
+            "fps": args.fps,
+            "crf": args.crf,
+        }.items() if v is not None
+    }
+    if overrides:
+        for job in results:
+            if isinstance(job, dict):
+                job["render_config"] = {**job.get("render_config", {}), **overrides}
 
     out_path = Path("output/human_render_jobs.json")
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Prepared {len(results)} synthetic human render jobs -> {out_path}")
+    print(f"Prepared {len(results)} synthetic human render jobs ({args.quality_profile}) -> {out_path}")
 
 
 if __name__ == "__main__":
