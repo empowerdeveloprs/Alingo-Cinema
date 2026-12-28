@@ -1,0 +1,29 @@
+name: Build Cinema Reel (Private)
+on:
+  workflow_dispatch:
+    inputs:
+      scene_id:
+        default: sc_003
+      prompt:
+        required: true
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Run prompt_cinema
+        run: |
+          python -m render_engine.prompt_cinema \
+            --scene-id "${{ inputs.scene_id }}" \
+            --skip-reel-run \
+            --quality-profile high \
+            --prompt "${{ inputs.prompt }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cinema-${{ inputs.scene_id }}
+          path: output/${{ inputs.scene_id }}/
